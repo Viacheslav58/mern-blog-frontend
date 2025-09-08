@@ -13,7 +13,7 @@ export const Header = () => {
     const isAuth = useSelector(selectIsAuth);
 
     const onClickLogout = () => {
-        if (window.confirm('Вы действительно хотите выйти?')) {
+        if (window.confirm('Ви дійсно хочете вийти?')) {
             dispatch(logout());
             window.localStorage.removeItem('token');
         }
@@ -31,7 +31,7 @@ export const Header = () => {
                             <>
                                 <Link to="/add-post">
                                     <Button variant="contained">
-                                        Написать статью
+                                        Написати статтю
                                     </Button>
                                 </Link>
                                 <Button
@@ -39,17 +39,17 @@ export const Header = () => {
                                     variant="contained"
                                     color="error"
                                 >
-                                    Выйти
+                                    Вийти
                                 </Button>
                             </>
                         ) : (
                             <>
                                 <Link to="/login">
-                                    <Button variant="outlined">Войти</Button>
+                                    <Button variant="outlined">Ввійти</Button>
                                 </Link>
                                 <Link to="/register">
                                     <Button variant="contained">
-                                        Создать аккаунт
+                                        Створити аккаунт
                                     </Button>
                                 </Link>
                             </>

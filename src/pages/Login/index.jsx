@@ -21,7 +21,7 @@ export const Login = () => {
         formState: { errors, isValid },
     } = useForm({
         defaultValues: {
-            email: 'test@test.ua',
+            email: 'bill@mail.ua',
             password: '123456',
         },
         mode: 'onChange',
@@ -32,7 +32,7 @@ export const Login = () => {
         console.log(data);
 
         if (!data.payload) {
-            return alert('Не удалось авторизоваться!');
+            return alert('Не вдалося авторизуватись!');
         }
 
         if ('token' in data.payload) {
@@ -47,7 +47,7 @@ export const Login = () => {
     return (
         <Paper classes={{ root: styles.root }}>
             <Typography classes={{ root: styles.title }} variant="h5">
-                Вход в аккаунт
+                Вхід в аккаунт
             </Typography>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <TextField
@@ -56,7 +56,7 @@ export const Login = () => {
                     error={Boolean(errors.email?.message)}
                     helperText={errors.email?.message}
                     type="email"
-                    {...register('email', { required: 'Укажите почту' })}
+                    {...register('email', { required: 'Вкажіть пошту' })}
                     fullWidth
                 />
                 <TextField
@@ -64,7 +64,7 @@ export const Login = () => {
                     label="Пароль"
                     error={Boolean(errors.password?.message)}
                     helperText={errors.password?.message}
-                    {...register('password', { required: 'Укажите пароль' })}
+                    {...register('password', { required: 'Вкажіть пароль' })}
                     fullWidth
                 />
                 <Button
@@ -74,7 +74,7 @@ export const Login = () => {
                     variant="contained"
                     fullWidth
                 >
-                    Войти
+                    Увійти
                 </Button>
             </form>
         </Paper>

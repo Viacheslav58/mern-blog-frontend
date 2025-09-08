@@ -35,12 +35,21 @@ export const AddPost = () => {
             setImageUrl(data.url);
         } catch (err) {
             console.warn(err);
-            alert('Ошибка при загрузке файла!');
+            alert('Помилка під час завантаження файлу!');
         }
     };
 
-    const onClickRemoveImage = () => {
-        setImageUrl('');
+    const onClickRemoveImage = async () => {
+        try {
+            if (imageUrl) {
+                const filename = imageUrl.split('/').pop(); // достаём имя файла
+                await axios.delete(`/upload/${filename}`);
+            }
+            setImageUrl('');
+        } catch (err) {
+            console.warn(err);
+            alert('Помилка видалення файлу!');
+        }
     };
 
     const onChange = React.useCallback((value) => {
@@ -67,7 +76,7 @@ export const AddPost = () => {
             navigate(`/posts/${_id}`);
         } catch (err) {
             console.warn(err);
-            alert('Ошибка при создании статьи!');
+            alert('Помилка під час створення статті!');
         }
     };
 
@@ -83,7 +92,7 @@ export const AddPost = () => {
                 })
                 .catch((err) => {
                     console.warn(err);
-                    alert('Ошибка при получении статьи!');
+                    alert('Помилка при отриманні статті!');
                 });
         }
     }, []);
@@ -93,7 +102,7 @@ export const AddPost = () => {
             spellChecker: false,
             maxHeight: '400px',
             autofocus: true,
-            placeholder: 'Введите текст...',
+            placeholder: 'Введіть текст...',
             status: false,
             autosave: {
                 enabled: true,
@@ -114,7 +123,7 @@ export const AddPost = () => {
                 variant="outlined"
                 size="large"
             >
-                Загрузить превью
+                Завантажити прев'ю
             </Button>
             <input
                 ref={inputFileRef}
@@ -129,7 +138,7 @@ export const AddPost = () => {
                         color="error"
                         onClick={onClickRemoveImage}
                     >
-                        Удалить
+                        Видалити
                     </Button>
                     <img
                         className={styles.image}
@@ -144,7 +153,7 @@ export const AddPost = () => {
             <TextField
                 classes={{ root: styles.title }}
                 variant="standard"
-                placeholder="Заголовок статьи..."
+                placeholder="Заголовок статті..."
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 fullWidth
@@ -154,7 +163,7 @@ export const AddPost = () => {
                 onChange={(e) => setTags(e.target.value)}
                 classes={{ root: styles.tags }}
                 variant="standard"
-                placeholder="Тэги"
+                placeholder="Теги"
                 fullWidth
             />
             <SimpleMDE
@@ -165,10 +174,10 @@ export const AddPost = () => {
             />
             <div className={styles.buttons}>
                 <Button onClick={onSubmit} size="large" variant="contained">
-                    {isEditing ? 'Сохранить' : 'Опубликовать'}
+                    {isEditing ? 'Зберегти' : 'Опублікувати'}
                 </Button>
                 <a href="/">
-                    <Button size="large">Отмена</Button>
+                    <Button size="large">Скасування</Button>
                 </a>
             </div>
         </Paper>

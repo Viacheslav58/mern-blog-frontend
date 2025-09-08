@@ -7,6 +7,7 @@ import { Header } from './components';
 import { Home, FullPost, Registration, AddPost, Login } from './pages';
 import { useEffect } from 'react';
 import { fetchAuthMe, selectIsAuth } from './redux/slices/auth';
+import { Tag } from './pages/Tag';
 
 function App() {
     const dispatch = useDispatch();
@@ -27,6 +28,7 @@ function App() {
                     <Route path="/add-post" element={<AddPost />} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Registration />} />
+                    <Route path="/tag/:name" element={<Tag />} />
                 </Routes>
             </Container>
         </>

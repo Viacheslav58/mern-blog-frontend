@@ -25,6 +25,7 @@ export const FullPost = () => {
                 alert('Ошибка при получении статьи');
             });
     }, []);
+    console.log(data);
 
     if (isLoading) {
         return <Post isLoading={isLoading} isFullPost />;
@@ -41,34 +42,29 @@ export const FullPost = () => {
                 user={data.user}
                 createdAt={data.createdAt}
                 viewsCount={data.viewsCount}
-                commentsCount={3}
+                commentsCount={data.reviews.length}
                 tags={data.tags}
                 isFullPost
             >
                 <ReactMarkdown children={data.text} />
             </Post>
-            <CommentsBlock
-                items={[
-                    {
-                        user: {
-                            fullName: 'Вася Пупкин',
-                            avatarUrl:
-                                'https://mui.com/static/images/avatar/1.jpg',
-                        },
-                        text: 'Это тестовый комментарий 555555',
-                    },
-                    {
-                        user: {
-                            fullName: 'Иван Иванов',
-                            avatarUrl:
-                                'https://mui.com/static/images/avatar/2.jpg',
-                        },
-                        text: 'When displaying three lines or more, the avatar is not aligned at the top. You should set the prop to align the avatar at the top',
-                    },
-                ]}
-                isLoading={false}
-            >
-                <Index />
+            <CommentsBlock items={data.reviews} isLoading={isLoading}>
+                {/* <Index
+                    data={data}
+                    onAddReview={(newReview) => {
+                        setData((prev) => ({
+                            ...prev,
+                            reviews: [newReview, ...prev.reviews], // обновляем список
+                        }));
+                    }}
+                /> */}
+                <Index
+                    onAddReview={() => {
+                        axios
+                            .get(`/posts/${id}`)
+                            .then((res) => setData(res.data));
+                    }}
+                />
             </CommentsBlock>
         </>
     );

@@ -8,10 +8,15 @@ import EditIcon from '@mui/icons-material/Edit';
 import EyeIcon from '@mui/icons-material/RemoveRedEyeOutlined';
 import CommentIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
 
+import axios from '../../axios';
+
 import styles from './Post.module.scss';
 import { UserInfo } from '../UserInfo';
 import { PostSkeleton } from './Skeleton';
-import { fetchRemovePost } from '../../redux/slices/posts';
+import {
+    fetchRemovePost,
+    fetchRemoveReviewsByPost,
+} from '../../redux/slices/posts';
 
 export const Post = ({
     id,
@@ -33,9 +38,19 @@ export const Post = ({
         return <PostSkeleton />;
     }
 
-    const onClickRemove = () => {
-        if (window.confirm('Вы действительно хотите удалить статью?')) {
+    const onClickRemove = async () => {
+        if (window.confirm('Ви дійсно бажаєте видалити статтю?')) {
             dispatch(fetchRemovePost(id));
+            dispatch(fetchRemoveReviewsByPost(id));
+            try {
+                if (imageUrl) {
+                    const filename = imageUrl.split('/').pop(); // достаём имя файла
+                    await axios.delete(`/upload/${filename}`);
+                }
+            } catch (err) {
+                console.warn(err);
+                alert('Помилка видалення файлу!');
+            }
         }
     };
 
